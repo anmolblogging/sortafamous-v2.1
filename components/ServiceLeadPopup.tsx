@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SERVICES, submitLead, type Service } from "@/lib/submitLead";
+import { track } from "@/lib/analytics";
 
 const SEEN_KEY = "sf:lead-popup-seen";
 
@@ -130,6 +131,7 @@ export function ServiceLeadPopup() {
       return;
     }
 
+    track("generate_lead", { form: "services_popup", service: values.service });
     setStatus("done");
     setTimeout(() => setOpen(false), 2400);
   }

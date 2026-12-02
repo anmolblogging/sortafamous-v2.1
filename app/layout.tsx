@@ -6,6 +6,7 @@ import { GA_MEASUREMENT_ID, SITE_URL, ogDefaults, organizationSchema } from "@/l
 import { websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
+import { ContactClickTracking } from "@/components/ContactClickTracking";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -102,6 +103,7 @@ export default function RootLayout({
         </noscript>
         {children}
         <WhatsAppWidget />
+        <ContactClickTracking />
       </body>
     </html>
   );

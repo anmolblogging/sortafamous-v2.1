@@ -5,6 +5,7 @@ import { Mail, Phone, MapPin, ArrowRight, Sparkles, Users, Check } from "lucide-
 import { Reveal } from "./Reveal";
 import { SectionHeader } from "./SectionHeader";
 import { submitLead } from "@/lib/submitLead";
+import { track } from "@/lib/analytics";
 
 const fields = [
   { id: "name", label: "Your name", type: "text", placeholder: "Jane Doe" },
@@ -77,6 +78,7 @@ export function Contact({ isPage = false }: { isPage?: boolean }) {
       return;
     }
 
+    track("generate_lead", { form: "contact_form" });
     setStatus("done");
   }
 
