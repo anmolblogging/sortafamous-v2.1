@@ -154,6 +154,7 @@ export function Footer() {
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-cream transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-cream transition">Terms of Use</Link>
+            <Link href="/disclaimer" className="hover:text-cream transition">Disclaimer</Link>
             <CookieSettingsLink className="hover:text-cream transition" />
           </div>
         </div>
