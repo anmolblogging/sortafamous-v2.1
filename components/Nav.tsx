@@ -13,7 +13,7 @@ function Logo() {
         src="/logo-480.webp"
         width={480}
         height={188}
-        alt="Sorta Famous"
+        alt="Sorta Famous logo"
         className="h-7 md:h-9 w-auto select-none"
         draggable={false}
       />

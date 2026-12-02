@@ -16,6 +16,7 @@ const services = [
     t: "Public Relations (PR)",
     course: "Public relations",
     img: "/images/services/public-relations.webp",
+    alt: "Public relations in Mumbai: classical statue in sunglasses reading a newspaper, wrapped in Public Relations ribbons",
     items: ["Media relations", "Press releases", "Online PR", "Thought leadership"],
     feel: "So the right people say your name in the right rooms.",
     body:
@@ -25,6 +26,7 @@ const services = [
     t: "Social Media Marketing",
     course: "Paid & organic",
     img: "/images/services/social-media-marketing.webp",
+    alt: "Social media marketing: classical statue in sunglasses scrolling a smartphone, wrapped in Social Media Marketing ribbons",
     items: ["Strategy", "Content", "Community", "Paid social"],
     feel: "So the scroll stops, and the following becomes a community.",
     body:
@@ -34,6 +36,7 @@ const services = [
     t: "Brand Management",
     course: "Brand",
     img: "/images/services/brand-management.webp",
+    alt: "Brand management: thoughtful classical statue in sunglasses holding a notebook, wrapped in Brand Management ribbons",
     items: ["Positioning", "Identity", "Digital brand", "Reputation"],
     feel: "So people feel something the moment they meet you.",
     body:
@@ -43,6 +46,7 @@ const services = [
     t: "Performance Marketing",
     course: "Performance",
     img: "/images/services/performance-marketing.webp",
+    alt: "Performance marketing: classical statue in sunglasses working on a laptop, wrapped in Performance Marketing ribbons",
     items: ["Paid search", "Paid social", "Optimisation", "Reporting"],
     feel: "Reach the right audience, increase conversions, and maximize every ad spend.",
     body:
@@ -52,6 +56,7 @@ const services = [
     t: "Personal Branding",
     course: "Personal brand",
     img: "/images/services/personal-branding.webp",
+    alt: "Personal branding: classical statue in sunglasses holding a microphone for an interview, wrapped in Personal Branding ribbons",
     items: ["Positioning", "LinkedIn", "Thought leadership", "Reputation"],
     feel: "Build trust, attract opportunities, and stand out as an industry leader.",
     body:
@@ -143,7 +148,7 @@ export function Services() {
                   <div className="h-64 w-[22rem] overflow-hidden rounded-2xl border-4 border-brand shadow-2xl">
                     <img
                       src={small(active.img)}
-                      alt={active.t}
+                      alt={active.alt}
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
@@ -173,7 +178,7 @@ export function Services() {
                       nears the viewport, so the real one is a cache hit. */}
                   <img
                     src={small(s.img)}
-                    alt={`${s.t} at Sorta Famous`}
+                    alt=""
                     aria-hidden
                     loading="lazy"
                     decoding="async"
@@ -288,7 +293,7 @@ export function Services() {
                           <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-muted border-2 border-brand/15">
                             <img
                               src={small(s.img)}
-                              alt={s.t}
+                              alt={s.alt}
                               loading="lazy"
                               className="h-full w-full object-cover"
                             />

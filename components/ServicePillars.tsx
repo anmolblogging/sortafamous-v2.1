@@ -14,6 +14,7 @@ type Pillar = {
   t: string;
   d: string;
   img: string;
+  alt: string;
   feel: string; // one warm, human line
   items: Offering[];
 };
@@ -25,6 +26,7 @@ const pillars: Pillar[] = [
     t: "Public Relations (PR)",
     d: "Public relations that builds reputation, earns media attention, and strengthens your public image across digital and traditional platforms.",
     img: "/images/services/public-relations.webp",
+    alt: "Public relations in Mumbai: classical statue in sunglasses reading a newspaper, wrapped in Public Relations ribbons",
     feel: "So the right people say your name in the right rooms.",
     items: [
       { name: "Strategic PR solutions", desc: "Long term strategy that protects brand value, not just short term buzz." },
@@ -40,6 +42,7 @@ const pillars: Pillar[] = [
     t: "Social Media Marketing",
     d: "A clear plan, stories that make sense, and constant optimisation, social that connects with customers and grows your business.",
     img: "/images/services/social-media-marketing.webp",
+    alt: "Social media marketing: classical statue in sunglasses scrolling a smartphone, wrapped in Social Media Marketing ribbons",
     feel: "So the scroll stops, and the following becomes a community.",
     items: [
       { name: "Strategic social planning", desc: "Goals, audience and competitor research to find the right platforms." },
@@ -55,6 +58,7 @@ const pillars: Pillar[] = [
     t: "Brand Management",
     d: "Building, keeping and growing strong brands, rooted in clarity, consistency and long term business value.",
     img: "/images/services/brand-management.webp",
+    alt: "Brand management: thoughtful classical statue in sunglasses holding a notebook, wrapped in Brand Management ribbons",
     feel: "So people feel something the moment they meet you.",
     items: [
       { name: "Brand endorsement", desc: "Partnering with trusted creators, celebrities and industry voices to amplify your brand with authenticity." },
@@ -71,6 +75,7 @@ const pillars: Pillar[] = [
     t: "Performance Marketing",
     d: "Data-driven marketing campaigns focused on generating qualified leads, increasing sales, and maximizing returns on every advertising dollar.",
     img: "/images/services/performance-marketing.webp",
+    alt: "Performance marketing: classical statue in sunglasses working on a laptop, wrapped in Performance Marketing ribbons",
     feel: "Reach the right audience, increase conversions, and maximize every ad spend.",
     items: [
       { name: "Performance marketing strategy", desc: "Growth-focused strategies built around your business goals, audience, and measurable KPIs." },
@@ -86,6 +91,7 @@ const pillars: Pillar[] = [
     t: "Personal Branding",
     d: "Strategic personal branding focused on building credibility, growing influence, and creating meaningful opportunities across digital platforms.",
     img: "/images/services/personal-branding.webp",
+    alt: "Personal branding: classical statue in sunglasses holding a microphone for an interview, wrapped in Personal Branding ribbons",
     feel: "Build trust, attract opportunities, and stand out as an industry leader.",
     items: [
       { name: "Personal brand strategy", desc: "A clear brand identity, positioning, messaging and growth roadmap aligned with your goals." },
@@ -130,7 +136,7 @@ export function ServicePillars() {
                           src={p.img}
                           srcSet={`${p.img.replace(/\.webp$/, "-800.webp")} 800w, ${p.img} 1200w`}
                           sizes="(min-width: 1024px) 40vw, 90vw"
-                          alt={p.t}
+                          alt={p.alt}
                           loading="lazy"
                           className="h-full w-full object-cover grayscale transition-all duration-[900ms] ease-out group-hover/row:grayscale-0 group-hover/row:scale-[1.04]"
                         />

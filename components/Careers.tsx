@@ -31,17 +31,17 @@ export function CareersHero() {
             <div className="border-t border-ink" />
           </div>
           <div className="flex items-center justify-between gap-4 py-3 text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft">
-            <span>Mumbai edition</span>
-            <span className="hidden sm:inline">The careers page</span>
+            <span className="hidden sm:inline">Mumbai edition</span>
+            <h1 className="font-sans text-[0.7rem] tracking-[0.18em]">PR &amp; Marketing Jobs in Mumbai</h1>
             <span>{count} positions open</span>
           </div>
           <div className="border-t border-ink" />
         </Reveal>
 
         <Reveal delay={60}>
-          <h1 className="serif py-6 text-center text-[clamp(3rem,11vw,10rem)] leading-[0.9] tracking-[-0.04em] md:py-8">
+          <p className="serif py-6 text-center text-[clamp(3rem,11vw,10rem)] leading-[0.9] tracking-[-0.04em] md:py-8">
             Situations <span className="serif-italic">Vacant</span>
-          </h1>
+          </p>
         </Reveal>
 
         <Reveal delay={100}>

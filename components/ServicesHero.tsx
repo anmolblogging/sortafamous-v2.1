@@ -9,14 +9,14 @@ export function ServicesHero() {
       <div className="mx-auto grid max-w-[1480px] gap-12 lg:grid-cols-2 lg:items-center">
         <div>
           <Reveal>
-            <div className="eyebrow mb-6 flex items-center gap-2">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Services
-            </div>
+            <h1 className="eyebrow mb-6 flex items-center gap-2 font-sans">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> PR &amp; Marketing Services in Mumbai
+            </h1>
           </Reveal>
           <Reveal delay={60}>
-            <h1 className="serif text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.98] tracking-[-0.03em] max-w-[15ch]">
+            <p className="serif text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.98] tracking-[-0.03em] max-w-[15ch]">
               Stories that make <span className="serif-italic">brands matter</span>
-            </h1>
+            </p>
           </Reveal>
           <Reveal delay={140}>
             <p className="mt-8 max-w-2xl text-lg md:text-xl text-ink-soft leading-relaxed">

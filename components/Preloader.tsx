@@ -57,7 +57,8 @@ export function Preloader() {
             src="/logo-480.webp"
             width={480}
             height={188}
-            alt="Sorta Famous"
+            alt=""
+            aria-hidden
             className="h-14 md:h-20 w-auto select-none"
             draggable={false}
             initial={{ opacity: 0, scale: 0.92, filter: "blur(12px)" }}

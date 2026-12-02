@@ -89,9 +89,9 @@ export function Contact({ isPage = false }: { isPage?: boolean }) {
     >
       <div className="mx-auto max-w-[1480px]">
         <SectionHeader
-          eyebrow="Get in touch"
+          eyebrow={isPage ? "Contact Our PR Agency in Mumbai" : "Get in touch"}
           title="Let's talk"
-          as={isPage ? "h1" : "h2"}
+          as={isPage ? "eyebrow-h1" : "h2"}
           className="mb-12"
         />
 

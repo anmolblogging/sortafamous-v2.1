@@ -10,14 +10,14 @@ export function AboutHero() {
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <Reveal>
-              <div className="eyebrow mb-6 flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" /> About us
-              </div>
+              <h1 className="eyebrow mb-6 flex items-center gap-2 font-sans">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" /> About Sorta Famous · PR Agency in Mumbai
+              </h1>
             </Reveal>
             <Reveal delay={60}>
-              <h1 className="serif text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.98] tracking-[-0.03em] max-w-[16ch]">
+              <p className="serif text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.98] tracking-[-0.03em] max-w-[16ch]">
                 Creating meaningful visibility for <span className="serif-italic">modern brands</span>
-              </h1>
+              </p>
             </Reveal>
             <Reveal delay={140}>
               <p className="mt-8 max-w-2xl text-lg md:text-xl text-ink-soft leading-relaxed">

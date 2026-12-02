@@ -55,9 +55,12 @@ export default async function BlogPage({
           })}
         />
         <div className="mx-auto max-w-5xl">
-          <h1 className="serif text-[clamp(3rem,6vw,5rem)] leading-none tracking-[-0.02em] mb-8">
-            Blog
+          <h1 className="eyebrow mb-4 flex items-center gap-2 font-sans">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" /> PR &amp; Marketing Insights from Mumbai
           </h1>
+          <p className="serif text-[clamp(3rem,6vw,5rem)] leading-none tracking-[-0.02em] mb-8">
+            Blog
+          </p>
           
           <div className="mb-12 flex flex-col gap-6">
             {categories.length > 0 && (
