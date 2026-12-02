@@ -2,6 +2,7 @@ import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
 import Link from "next/link";
 import { Clock } from "./Clock";
 import { MapEmbed } from "./MapEmbed";
+import { CookieSettingsLink } from "./CookieSettingsLink";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -153,6 +154,7 @@ export function Footer() {
           <div className="flex gap-6">
             <Link href="/privacy-policy" className="hover:text-cream transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-cream transition">Terms of Use</Link>
+            <CookieSettingsLink className="hover:text-cream transition" />
           </div>
         </div>
       </div>

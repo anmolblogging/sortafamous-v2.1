@@ -2,12 +2,17 @@
 
 import { useState } from "react";
 import { MapPin } from "lucide-react";
+import { readConsent } from "@/lib/consent";
 
 const ADDRESS =
   "Sorta Famous, Patel Commercial Premises, 203, Off New Link Rd, opp. T-Series, above HDFC bank, Veera Desai Industrial Estate, Andheri West, Mumbai, Maharashtra 400053";
 
+const MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
+
 /**
- * Google Maps loads only when asked for. An iframe in the initial HTML costs
+ * Google Maps loads only when asked for, and is embedded only with functional
+ * cookie consent (Google sets cookies inside the map); otherwise the button
+ * opens Google Maps in a new tab. An iframe in the initial HTML costs
  * page speed on every page (it sits in the footer) and is flagged by audits.
  */
 export function MapEmbed() {
@@ -30,7 +35,10 @@ export function MapEmbed() {
   return (
     <button
       type="button"
-      onClick={() => setOpen(true)}
+      onClick={() => {
+        if (readConsent()?.functional) setOpen(true);
+        else window.open(MAPS_LINK, "_blank", "noopener,noreferrer");
+      }}
       className="group relative flex h-full w-full flex-col items-center justify-center gap-3 bg-cream/[0.04] text-cream/70 transition-colors hover:bg-cream/[0.08] hover:text-cream"
       aria-label="Show Sorta Famous office on Google Maps"
     >

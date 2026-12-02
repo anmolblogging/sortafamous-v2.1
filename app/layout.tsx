@@ -7,6 +7,7 @@ import { websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
 import { ContactClickTracking } from "@/components/ContactClickTracking";
+import { CookieConsent } from "@/components/CookieConsent";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -68,42 +69,25 @@ export default function RootLayout({
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"
         />
+        {/* Google Consent Mode v2: everything denied until the visitor chooses
+            (cookie sf_consent, see lib/consent.ts). Must run before the config. */}
         <Script id="ga4" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            var c = null;
+            try { var m = document.cookie.match(/(?:^|; )sf_consent=([^;]*)/); if (m) c = JSON.parse(decodeURIComponent(m[1])); } catch (e) {}
+            if (c && c.v !== 1) c = null;
+            var a = c && c.analytics ? 'granted' : 'denied', k = c && c.marketing ? 'granted' : 'denied';
+            gtag('consent', 'default', { analytics_storage: a, ad_storage: k, ad_user_data: k, ad_personalization: k, functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
+            gtag('set', 'ads_data_redaction', true);
             gtag('js', new Date());
             gtag('config', '${GA_MEASUREMENT_ID}');`}
         </Script>
-        <Script
-          id="meta-pixel"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              !function(f,b,e,v,n,t,s)
-              {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-              n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-              if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-              n.queue=[];t=b.createElement(e);t.async=!0;
-              t.src=v;s=b.getElementsByTagName(e)[0];
-              s.parentNode.insertBefore(t,s)}(window, document,'script',
-              'https://connect.facebook.net/en_US/fbevents.js');
-              fbq('init', '917020514406906');
-              fbq('track', 'PageView');
-            `,
-          }}
-        />
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=917020514406906&ev=PageView&noscript=1"
-            alt="Meta Pixel"
-          />
-        </noscript>
+        {/* The Meta Pixel loads only after marketing consent (lib/consent.ts). */}
         {children}
         <WhatsAppWidget />
         <ContactClickTracking />
+        <CookieConsent />
       </body>
     </html>
   );
