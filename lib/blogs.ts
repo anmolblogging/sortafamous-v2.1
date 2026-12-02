@@ -92,6 +92,32 @@ export async function getBlogPosts(options?: {
   return { posts: raw.map(normalizePost), total, totalPages };
 }
 
+export type PostIndexEntry = {
+  slug: string;
+  title: string;
+  description: string;
+  publishedDate: string;
+  modifiedDate: string;
+};
+
+/**
+ * Every published post, with only what listings need (no article bodies).
+ * About 15 KB instead of 1.5 MB, so it stays cacheable and is light on the
+ * CMS host. Used by the sitemap, llms.txt and the build's page list.
+ */
+export async function getPostIndex(): Promise<PostIndexEntry[]> {
+  const fields = 'slug,title,excerpt,date,date_gmt,modified,modified_gmt,aioseo_head_json.description';
+  const res = await fetchCms(`${WP_API_BASE}/posts?per_page=100&orderby=date&order=desc&_fields=${fields}`);
+  const raw = await res.json();
+  return raw.map((item: any) => ({
+    slug: item.slug,
+    title: stripHtml(item.title?.rendered || item.slug),
+    description: stripHtml(item.aioseo_head_json?.description || item.excerpt?.rendered || '').slice(0, 160),
+    publishedDate: item.date_gmt ? `${item.date_gmt}Z` : item.date,
+    modifiedDate: item.modified_gmt ? `${item.modified_gmt}Z` : item.modified || item.date,
+  }));
+}
+
 /**
  * The CMS is on shared hosting that answers bursts of requests with 508
  * (resource limit), so requests retry with back-off and then throw. Throwing

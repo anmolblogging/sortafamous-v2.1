@@ -1,4 +1,4 @@
-import { getBlogPosts, type BlogPost } from "@/lib/blogs";
+import { getPostIndex } from "@/lib/blogs";
 import { cases } from "@/lib/cases";
 import { BUSINESS, SITE_URL } from "@/lib/site";
 
@@ -6,7 +6,7 @@ import { BUSINESS, SITE_URL } from "@/lib/site";
 export const revalidate = 86400; // once a day; WordPress triggers instant updates via /api/revalidate
 
 export async function GET() {
-  const { posts } = await getBlogPosts({ perPage: 100 });
+  const posts = await getPostIndex();
   if (!posts.length) throw new Error("llms.txt: no posts returned from the CMS");
   const a = BUSINESS.address;
 
@@ -38,7 +38,7 @@ ${cases
 
 ## Blog
 
-${posts.map((p: BlogPost) => `- [${p.title}](${SITE_URL}/${p.slug}): ${p.seo?.description || p.excerpt}`).join("\n")}
+${posts.map((p) => `- [${p.title}](${SITE_URL}/${p.slug}): ${p.description}`).join("\n")}
 `;
 
   return new Response(body, {

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Nav } from '@/components/Nav';
 import { CTA } from '@/components/CTA';
 import { Footer } from '@/components/Footer';
-import { getBlogPostBySlug, getBlogPosts, type BlogPost } from '@/lib/blogs';
+import { getBlogPostBySlug, getBlogPosts, getPostIndex, type BlogPost } from '@/lib/blogs';
 import { OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
 import { seoDescription, seoTitle } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
@@ -60,8 +60,8 @@ function postSchema(post: BlogPost) {
 }
 
 export async function generateStaticParams() {
-  const { posts } = await getBlogPosts({ perPage: 100 });
-  return posts.map((post: BlogPost) => ({ slug: post.slug }));
+  const posts = await getPostIndex();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 export async function generateMetadata({

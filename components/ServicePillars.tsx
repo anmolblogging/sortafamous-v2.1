@@ -128,6 +128,8 @@ export function ServicePillars() {
                       <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-brand/15 bg-muted">
                         <img
                           src={p.img}
+                          srcSet={`${p.img.replace(/\.webp$/, "-800.webp")} 800w, ${p.img} 1200w`}
+                          sizes="(min-width: 1024px) 40vw, 90vw"
                           alt={p.t}
                           loading="lazy"
                           className="h-full w-full object-cover grayscale transition-all duration-[900ms] ease-out group-hover/row:grayscale-0 group-hover/row:scale-[1.04]"

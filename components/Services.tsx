@@ -59,6 +59,9 @@ const services = [
   },
 ];
 
+/** Homepage service images display at about 350px, so the 800px copies are enough. */
+const small = (src: string) => src.replace(/\.webp$/, "-800.webp");
+
 export function Services() {
   const [open, setOpen] = useState(-1);
   const [hover, setHover] = useState(-1);
@@ -139,7 +142,7 @@ export function Services() {
                 >
                   <div className="h-64 w-[22rem] overflow-hidden rounded-2xl border-4 border-brand shadow-2xl">
                     <img
-                      src={active.img}
+                      src={small(active.img)}
                       alt={active.t}
                       className="h-full w-full object-cover"
                     />
@@ -169,7 +172,7 @@ export function Services() {
                       frame sits empty. This decoy loads the same URL as the row
                       nears the viewport, so the real one is a cache hit. */}
                   <img
-                    src={s.img}
+                    src={small(s.img)}
                     alt={`${s.t} at Sorta Famous`}
                     aria-hidden
                     loading="lazy"
@@ -284,7 +287,7 @@ export function Services() {
 
                           <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-muted border-2 border-brand/15">
                             <img
-                              src={s.img}
+                              src={small(s.img)}
                               alt={s.t}
                               loading="lazy"
                               className="h-full w-full object-cover"

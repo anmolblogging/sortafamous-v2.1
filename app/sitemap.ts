@@ -1,11 +1,11 @@
 import type { MetadataRoute } from "next";
-import { getBlogCategories, getBlogPosts, type BlogPost } from "@/lib/blogs";
+import { getBlogCategories, getPostIndex } from "@/lib/blogs";
 import { articles } from "@/lib/articles";
 import { cases } from "@/lib/cases";
 import { SITE_URL } from "@/lib/site";
 
-// Regenerated every 10 minutes, so a post published in WordPress appears here
-// (and its page goes live) without a redeploy.
+// New posts appear here as soon as WordPress calls /api/revalidate; the daily
+// refresh below is the fallback.
 export const revalidate = 86400; // once a day; WordPress triggers instant updates via /api/revalidate
 
 const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
@@ -21,8 +21,8 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [{ posts }, categories] = await Promise.all([
-    getBlogPosts({ perPage: 100 }),
+  const [posts, categories] = await Promise.all([
+    getPostIndex(),
     getBlogCategories(),
   ]);
   // An empty list means the CMS failed; throwing keeps the last good sitemap
@@ -35,7 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: p.changeFrequency,
       priority: p.priority,
     })),
-    ...posts.map((post: BlogPost) => ({
+    ...posts.map((post) => ({
       url: `${SITE_URL}/${post.slug}`,
       lastModified: post.modifiedDate > post.publishedDate ? post.modifiedDate : post.publishedDate,
       changeFrequency: "monthly" as const,
