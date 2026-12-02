@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
+import { pingRecentPosts } from "@/lib/indexnow";
 
 /**
  * Instant updates from WordPress.
@@ -7,6 +8,8 @@ import { NextRequest, NextResponse } from "next/server";
  * WordPress calls this link whenever a post, page or property is published,
  * edited, unpublished or deleted. The whole site's cached pages are then marked
  * out of date, so the very next visitor gets fresh content from WordPress.
+ *
+ * Recently edited articles are also sent to IndexNow (lib/indexnow.ts).
  *
  * Protected by the REVALIDATE_SECRET environment variable (set in Vercel).
  * WordPress sends it in the "x-revalidate-secret" header (or ?secret=...).
@@ -24,6 +27,9 @@ function handle(req: NextRequest) {
   }
 
   revalidatePath("/", "layout");
+  // Tell Bing (IndexNow) about the article that just changed, after replying
+  // so WordPress isn't kept waiting.
+  after(() => pingRecentPosts().catch(() => {}));
   return NextResponse.json({ ok: true, revalidated: new Date().toISOString() });
 }
 
