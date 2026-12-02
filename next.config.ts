@@ -19,6 +19,23 @@ const nextConfig: NextConfig = {
     staticGenerationMinPagesPerWorker: 100,
     staticGenerationRetryCount: 2,
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // Browsers must not guess file types (blocks MIME-sniffing attacks).
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Other sites see only the domain, not the full page address, in referrals.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          // The site can't be embedded in another site's frame (clickjacking).
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // The site never needs these device features.
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // One canonical host: www.sortafamous.in otherwise serves a duplicate copy.
