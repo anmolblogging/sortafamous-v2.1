@@ -51,17 +51,19 @@ export function Hero() {
         <div className="mx-auto max-w-[1480px] lg:h-full relative">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 lg:h-full lg:items-end">
             <div className="relative z-10 order-1 lg:order-none lg:pb-[7vh]">
-              <motion.span
+              {/* The pill is the page's H1 (service + city for search); font and
+                  spacing are pinned so it looks the same as the old label. */}
+              <motion.h1
                 custom={0}
                 variants={rise}
                 initial="hidden"
                 animate="show"
-                className="pill mb-5 lg:mb-8 inline-flex"
+                className="pill mb-5 lg:mb-8 inline-flex font-sans tracking-normal"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                360° Marketing &amp; PR · India
-              </motion.span>
-              <motion.h1
+                PR &amp; 360° Marketing Agency in Mumbai
+              </motion.h1>
+              <motion.p
                 custom={1}
                 variants={rise}
                 initial="hidden"
@@ -71,7 +73,7 @@ export function Hero() {
                 Fame is earned.
                 <br />
                 We <span className="serif-italic">manage</span> the rest.
-              </motion.h1>
+              </motion.p>
               <motion.p
                 custom={2}
                 variants={rise}

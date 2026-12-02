@@ -23,6 +23,26 @@ const faqs = [
     q: "Need support for a specific requirement without committing to a long-term retainer?",
     a: "We offer one time, project-based services that are cost effective, goal-oriented, and tailored to your business needs.",
   },
+  {
+    q: "Where is Sorta Famous based?",
+    a: "We're based in Andheri West, Mumbai, at Patel Commercial Premises, Off New Link Road. We work with brands, founders and public figures across India.",
+  },
+  {
+    q: "Which services do you offer?",
+    a: "Public relations, social media marketing, brand management, performance marketing and personal branding, as monthly retainers or one-time projects.",
+  },
+  {
+    q: "Do you work with actors, musicians and public figures?",
+    a: "Yes. Our work includes press coverage for actors and singers in outlets such as Sunday Mid-Day, India Today and Firstpost, alongside personal branding and reputation management.",
+  },
+  {
+    q: "How do you report results?",
+    a: "Every engagement includes monthly tracking and a clear report on coverage, reach, engagement and what we're changing next.",
+  },
+  {
+    q: "How soon will we see results?",
+    a: "Social media and paid campaigns show early signals within weeks. PR coverage and search visibility build over two to three months, which is why we plan in quarters.",
+  },
 ];
 
 const faqSchema = {
