@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
         destination: "https://sortafamous.in/:path*",
         permanent: true,
       },
+      // Old contact URL from the previous site; Google still lists it.
+      { source: "/get-in-touch", destination: "/contact", permanent: true },
     ];
   },
 };
