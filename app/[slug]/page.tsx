@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { notFound } from 'next/navigation';
 import { Nav } from '@/components/Nav';
 import { CTA } from '@/components/CTA';
@@ -116,12 +117,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <div className="mx-auto grid max-w-[1480px] gap-16 pt-32 pb-16 md:pt-40 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16 xl:gap-24">
             <article className="min-w-0 max-w-[1000px]">
               <div>
-                <a
-                  href="/blog"
-                  className="inline-flex items-center gap-2 text-sm text-ink-soft transition hover:text-ink"
-                >
-                  <span aria-hidden>←</span> Back to blog
-                </a>
+                <Breadcrumbs
+                  items={[
+                    { name: 'Home', href: '/' },
+                    { name: 'Blog', href: '/blog' },
+                    ...(post.categories?.[0]
+                      ? [{ name: post.categories[0].name, href: `/category/${post.categories[0].slug}` }]
+                      : []),
+                    { name: post.title },
+                  ]}
+                />
 
                 <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3 text-sm text-ink-soft">
                   {post.categories?.length > 0 && (

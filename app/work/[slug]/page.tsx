@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { pageSchema, seoDescription, seoTitle } from "@/lib/seo";
 import { SITE_URL, ogDefaults } from "@/lib/site";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -83,12 +83,13 @@ export default async function CasePage({
           })}
         />
         <div className="mx-auto max-w-[1480px] pt-32 pb-20 md:pt-40 md:pb-28">
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 text-sm text-ink-soft transition hover:text-ink"
-          >
-            <span aria-hidden>←</span> Back to selected work
-          </Link>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Selected work", href: "/#work" },
+              { name: study.client },
+            ]}
+          />
 
           {/* Intro panel, the site's ink-panel motif */}
           <Reveal>
