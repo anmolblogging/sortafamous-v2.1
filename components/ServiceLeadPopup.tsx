@@ -252,7 +252,7 @@ export function ServiceLeadPopup() {
                     "Sending…"
                   ) : (
                     <>
-                      Let&apos;s get Sorta Famous <ArrowRight className="h-4 w-4" />
+                      Send enquiry <ArrowRight className="h-4 w-4" />
                     </>
                   )}
                 </button>

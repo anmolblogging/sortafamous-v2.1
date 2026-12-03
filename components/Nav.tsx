@@ -159,7 +159,7 @@ export function Nav() {
                 onClick={() => setOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brand text-cream px-6 py-4 text-sm active:opacity-80"
               >
-                Let&apos;s get Sorta Famous <span aria-hidden>→</span>
+                Contact our team <span aria-hidden>→</span>
               </a>
               <div className="flex flex-col gap-3 items-start text-sm text-ink-soft">
                 <Clock />
