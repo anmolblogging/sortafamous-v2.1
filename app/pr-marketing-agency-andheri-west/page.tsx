@@ -230,6 +230,10 @@ export default function AndheriWestPage() {
                 Local business? Read our guide to{" "}
                 <Link href="/social-media-marketing-in-andheri" className="text-ink underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition">
                   social media marketing in Andheri
+                </Link>{" "}
+                and{" "}
+                <Link href="/local-pr-guide-andheri-mumbai" className="text-ink underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition">
+                  local PR in Andheri
                 </Link>
                 .
               </p>

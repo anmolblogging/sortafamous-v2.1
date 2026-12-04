@@ -70,6 +70,8 @@ export const servicePages: ServicePage[] = [
       { href: "/how-to-choose-a-pr-agency-in-mumbai", label: "How to choose a PR agency in Mumbai" },
       { href: "/how-to-write-a-press-release-india", label: "How to write a press release" },
       { href: "/how-to-pitch-a-journalist-india", label: "How to pitch a journalist in India" },
+      { href: "/what-is-newsjacking-in-pr-india", label: "What is newsjacking in PR?" },
+      { href: "/local-pr-guide-andheri-mumbai", label: "Local PR in Andheri: what local brands need" },
     ],
     faqs: [
       {
@@ -130,6 +132,7 @@ export const servicePages: ServicePage[] = [
       { href: "/what-are-the-5-types-of-social-media-marketing", label: "The 5 types of social media marketing" },
       { href: "/instagram-content-calendar-for-small-business-india", label: "Instagram content calendar for small businesses" },
       { href: "/social-media-marketing-in-andheri", label: "Social media marketing in Andheri" },
+      { href: "/influencer-marketing-small-brands-india", label: "Influencer marketing for small brands in India" },
     ],
     faqs: [
       {
@@ -190,6 +193,7 @@ export const servicePages: ServicePage[] = [
       { href: "/brand-management-for-small-businesses-india", label: "Brand management for small businesses" },
       { href: "/brand-audit-checklist-small-businesses-india", label: "Brand audit checklist" },
       { href: "/journal/why-discipline-beats-novelty-in-brand-building", label: "Why discipline beats novelty in brand building" },
+      { href: "/how-to-choose-brand-management-services-mumbai", label: "How to choose brand management services in Mumbai" },
     ],
     faqs: [
       {
@@ -308,6 +312,7 @@ export const servicePages: ServicePage[] = [
       { href: "/personal-branding-for-celebrities-india", label: "Personal branding for celebrities in India" },
       { href: "/reputation-management-public-figures-india", label: "Reputation management for public figures" },
       { href: "/pr-agency-actors-celebrities-mumbai", label: "PR for actors and celebrities in Mumbai" },
+      { href: "/personal-brand-singer-india", label: "How to build a personal brand as a singer" },
     ],
     faqs: [
       {
