@@ -162,7 +162,7 @@ export function LegalPage({
               </nav>
             </aside>
 
-            <div className="max-w-3xl">
+            <div className="max-w-3xl min-w-0">
               {sections.map((s, i) => (
                 <article key={s.id} id={s.id} className="scroll-mt-28 border-t border-ink/15 py-10 md:py-12 first:border-t-0 first:pt-0">
                   <div className="flex items-baseline gap-4 mb-6">
