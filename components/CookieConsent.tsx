@@ -71,7 +71,7 @@ export function CookieConsent() {
           <h2 id="cookie-panel-title" className="serif text-3xl">Cookie preferences</h2>
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             Choose which cookies we may use. You can change this at any time from &ldquo;Cookie settings&rdquo; at the
-            bottom of every page. See our <a href="/privacy-policy#cookies" className="underline hover:text-ink">Privacy Policy</a>.
+            bottom of every page. See our <a href="/cookie-policy" className="underline hover:text-ink">Cookie Policy</a>.
           </p>
 
           <div className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
@@ -117,7 +117,7 @@ export function CookieConsent() {
       <p className="font-medium">We value your privacy</p>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         We use cookies for analytics and to measure our marketing, only if you agree. Necessary cookies keep the site
-        working. <a href="/privacy-policy#cookies" className="underline hover:text-ink">Learn more</a>
+        working. <a href="/cookie-policy" className="underline hover:text-ink">Cookie Policy</a>
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" className={primary} onClick={() => decide(ALL)}>Accept all</button>

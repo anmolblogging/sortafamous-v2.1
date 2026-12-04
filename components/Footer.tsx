@@ -151,10 +151,11 @@ export function Footer() {
         {/* bottom bar */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-6 border-t border-cream/15 text-xs text-cream/60">
           <div>© 2026 Sorta Famous · All rights reserved</div>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/privacy-policy" className="hover:text-cream transition">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-cream transition">Terms of Use</Link>
             <Link href="/disclaimer" className="hover:text-cream transition">Disclaimer</Link>
+            <Link href="/cookie-policy" className="hover:text-cream transition">Cookie Policy</Link>
             <CookieSettingsLink className="hover:text-cream transition" />
           </div>
         </div>

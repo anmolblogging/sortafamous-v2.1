@@ -19,6 +19,7 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
   { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/cookie-policy", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

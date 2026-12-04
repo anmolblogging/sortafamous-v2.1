@@ -8,7 +8,8 @@ export type LegalBlock =
   | { type: "list"; items: ReactNode[] }
   | { type: "note"; content: ReactNode }
   | { type: "sub"; title: string; blocks: LegalBlock[] }
-  | { type: "contact"; rows: { label: string; value: ReactNode }[] };
+  | { type: "contact"; rows: { label: string; value: ReactNode }[] }
+  | { type: "table"; head: string[]; rows: ReactNode[][] };
 
 export type LegalSection = {
   id: string;
@@ -57,6 +58,29 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }) {
               <div key={i} className="space-y-4 pt-2">
                 <h3 className="serif text-xl md:text-2xl text-ink">{b.title}</h3>
                 <Blocks blocks={b.blocks} />
+              </div>
+            );
+          case "table":
+            return (
+              <div key={i} className="overflow-x-auto rounded-2xl border border-ink/10 bg-card">
+                <table className="w-full min-w-[40rem] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-ink/10">
+                      {b.head.map((h) => (
+                        <th key={h} scope="col" className="eyebrow px-4 py-3 font-normal">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-ink/10">
+                    {b.rows.map((r, j) => (
+                      <tr key={j} className="align-top">
+                        {r.map((c, k) => (
+                          <td key={k} className={`px-4 py-3 leading-relaxed ${k === 0 ? "text-ink" : "text-ink-soft"}`}>{c}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             );
           case "contact":
