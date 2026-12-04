@@ -3,6 +3,7 @@
 import {
   AnimatePresence,
   motion,
+  useInView,
   useMotionValue,
   useSpring,
 } from "framer-motion";
@@ -71,6 +72,9 @@ export function Services() {
   const [open, setOpen] = useState(-1);
   const [hover, setHover] = useState(-1);
   const listRef = useRef<HTMLDivElement>(null);
+  // Warm the panel images only once the list is close to the screen, so they
+  // stay out of the first page load.
+  const listNear = useInView(listRef, { once: true, margin: "300px 0px" });
 
   // Cursor-following preview (desktop). Track pointer within the list, spring to it.
   const mx = useMotionValue(0);
@@ -174,16 +178,17 @@ export function Services() {
                 >
                   {/* The panel image only mounts once the row is opened, so on
                       touch (no hover to warm it) the fetch starts on tap and the
-                      frame sits empty. This decoy loads the same URL as the row
+                      frame sits empty. This decoy loads the same URL once the list
                       nears the viewport, so the real one is a cache hit. */}
-                  <img
-                    src={small(s.img)}
-                    alt=""
-                    aria-hidden
-                    loading="lazy"
-                    decoding="async"
-                    className="pointer-events-none absolute h-px w-px opacity-0"
-                  />
+                  {listNear && (
+                    <img
+                      src={small(s.img)}
+                      alt=""
+                      aria-hidden
+                      decoding="async"
+                      className="pointer-events-none absolute h-px w-px opacity-0"
+                    />
+                  )}
 
                   {/* accent rail that grows on hover / open */}
                   <motion.span
