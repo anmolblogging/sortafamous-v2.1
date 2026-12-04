@@ -144,18 +144,9 @@ export default function AndheriWestPage() {
                   </dl>
                 </Reveal>
 
-                <Reveal delay={180}>
-                  <div className="mt-8 flex flex-wrap gap-3">
-                    <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-brand text-cream px-7 py-4 text-sm hover:opacity-90 transition">
-                      Book a consultation <span aria-hidden>→</span>
-                    </Link>
-                    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-sm hover:border-brand transition">
-                      Get directions <span aria-hidden>↗</span>
-                    </a>
-                  </div>
-                </Reveal>
               </div>
 
+              <div>
               <Reveal delay={100}>
                 <figure>
                   <div className="aspect-[2/3] max-h-[78vh] overflow-hidden rounded-[2rem] border border-brand/15 bg-muted">
@@ -173,6 +164,17 @@ export default function AndheriWestPage() {
                   <figcaption className="mt-3 text-sm text-ink-soft">Our office at Patel Commercial Premises, Andheri West.</figcaption>
                 </figure>
               </Reveal>
+                <Reveal delay={180}>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-brand text-cream px-7 py-4 text-sm hover:opacity-90 transition">
+                      Book a consultation <span aria-hidden>→</span>
+                    </Link>
+                    <a href={DIRECTIONS} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-sm hover:border-brand transition">
+                      Get directions <span aria-hidden>↗</span>
+                    </a>
+                  </div>
+                </Reveal>
+              </div>
             </div>
           </div>
         </section>
