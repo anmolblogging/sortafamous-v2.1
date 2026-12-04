@@ -39,6 +39,17 @@ export const organizationSchema = {
   image: BUSINESS.image,
   address: { "@type": "PostalAddress", ...BUSINESS.address },
   areaServed: { "@type": "Country", name: "India" },
+  founder: { "@type": "Person", name: "Nandini Mahant" },
+  foundingDate: "2025",
+  // Matches the Google Business Profile (Saturday and Sunday closed).
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+  ],
   sameAs: BUSINESS.sameAs,
 };
 
