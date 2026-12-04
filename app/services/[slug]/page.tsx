@@ -89,7 +89,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               {
                 "@type": "FAQPage",
                 "@id": `${SITE_URL}${path}#faq`,
-                mainEntity: s.faqs.map((f) => ({
+                mainEntity: [s.definition, ...s.faqs].map((f) => ({
                   "@type": "Question",
                   name: f.q,
                   acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -143,6 +143,42 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                   />
                 </div>
               </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* quick answer: a quotable definition and a comparison */}
+        <section className={`${wrap} py-16 md:py-24 border-t border-ink/10`}>
+          <div className="mx-auto max-w-[1480px] grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+            <div>
+              <Eyebrow>Quick answer</Eyebrow>
+              <h2 className="serif text-4xl md:text-5xl">{s.definition.q}</h2>
+              <p className="mt-6 text-lg leading-relaxed text-ink-soft">{s.definition.a}</p>
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-sans text-base font-medium text-ink mb-4">{s.comparison.title}</h3>
+              <div className="overflow-x-auto rounded-[1.5rem] border border-ink/10 bg-card">
+                <table className="w-full min-w-[34rem] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-ink/10">
+                      {s.comparison.cols.map((c, i) => (
+                        <th key={i} scope="col" className={`px-5 py-4 font-medium ${i === 0 ? "text-ink-soft" : "text-ink"}`}>
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-ink/10">
+                    {s.comparison.rows.map((r) => (
+                      <tr key={r[0]} className="align-top">
+                        <th scope="row" className="px-5 py-4 font-normal text-ink-soft">{r[0]}</th>
+                        <td className="px-5 py-4 leading-relaxed text-ink">{r[1]}</td>
+                        <td className="px-5 py-4 leading-relaxed text-ink">{r[2]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </section>

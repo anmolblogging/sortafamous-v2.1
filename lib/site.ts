@@ -38,7 +38,10 @@ export const organizationSchema = {
   logo: BUSINESS.logo,
   image: BUSINESS.image,
   address: { "@type": "PostalAddress", ...BUSINESS.address },
-  areaServed: { "@type": "Country", name: "India" },
+  areaServed: [
+    { "@type": "City", name: "Mumbai" },
+    { "@type": "Country", name: "India" },
+  ],
   geo: { "@type": "GeoCoordinates", latitude: 19.1390833, longitude: 72.8329136 },
   hasMap: "https://maps.google.com/?cid=2687392431886022985",
   founder: { "@type": "Person", name: "Nandini Mahant" },

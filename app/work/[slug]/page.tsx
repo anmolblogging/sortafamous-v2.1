@@ -9,6 +9,8 @@ import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { cases, getCase } from "@/lib/cases";
+import { servicePages } from "@/lib/service-pages";
+import Link from "next/link";
 
 export function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
@@ -56,6 +58,7 @@ export default async function CasePage({
   const study = getCase(slug);
   if (!study) notFound();
   const scope = study.scope ? splitScope(study.scope) : null;
+  const related = servicePages.filter((p) => p.cases.includes(study.slug));
 
   return (
     <div className="bg-cream text-ink overflow-x-clip">
@@ -77,6 +80,8 @@ export default async function CasePage({
                 description: study.summary,
                 image: `${SITE_URL}${study.cover}`,
                 creator: { "@id": `${SITE_URL}/#organization` },
+                author: { "@type": "Person", name: "Nandini Mahant", url: `${SITE_URL}/about`, worksFor: { "@id": `${SITE_URL}/#organization` } },
+                publisher: { "@id": `${SITE_URL}/#organization` },
                 about: study.services,
               },
             ],
@@ -228,6 +233,39 @@ export default async function CasePage({
                 <img src={piece.src} alt={piece.caption} className="w-full" />
               </div>
             ))}
+          </section>
+
+          {/* the services behind this work */}
+          <section className="mt-16 md:mt-28 border-t border-border pt-10 md:pt-14">
+            <div className="eyebrow mb-4 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Services behind this work
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/services/${p.slug}`}
+                  className="group rounded-[1.5rem] border border-ink/10 bg-card p-6 transition hover:border-brand"
+                >
+                  <span className="serif block text-2xl group-hover:text-brand transition">{p.name}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-ink-soft">{p.feel}</span>
+                  <span className="mt-4 inline-block text-sm text-brand">Explore {p.name.toLowerCase()} →</span>
+                </Link>
+              ))}
+              <Link href="/about" className="group rounded-[1.5rem] border border-ink/10 bg-card p-6 transition hover:border-brand">
+                <span className="serif block text-2xl group-hover:text-brand transition">About Sorta Famous</span>
+                <span className="mt-2 block text-sm leading-relaxed text-ink-soft">Who we are and how we work, from our studio in Andheri West, Mumbai.</span>
+                <span className="mt-4 inline-block text-sm text-brand">Meet the team →</span>
+              </Link>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-4 text-sm text-cream transition hover:opacity-90">
+                Book a consultation <span aria-hidden>→</span>
+              </Link>
+              <Link href="/#work" className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-4 text-sm transition hover:border-brand">
+                More of our work
+              </Link>
+            </div>
           </section>
         </div>
       </main>
