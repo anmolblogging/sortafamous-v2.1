@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getBlogCategories, getPostIndex } from "@/lib/blogs";
-import { articles } from "@/lib/articles";
 import { cases } from "@/lib/cases";
 import { SITE_URL } from "@/lib/site";
 import { OFFICE_PAGE, servicePages } from "@/lib/service-pages";
@@ -9,20 +8,22 @@ import { OFFICE_PAGE, servicePages } from "@/lib/service-pages";
 // refresh below is the fallback.
 export const revalidate = 86400; // once a day; WordPress triggers instant updates via /api/revalidate
 
-const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+const pages: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
-  { path: "/services", priority: 0.9, changeFrequency: "monthly" },
-  ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
-  { path: OFFICE_PAGE, priority: 0.7, changeFrequency: "monthly" },
-  { path: "/about", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/how-it-works", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.8, changeFrequency: "yearly" },
-  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
-  { path: "/careers", priority: 0.5, changeFrequency: "monthly" },
-  { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/terms", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/disclaimer", priority: 0.2, changeFrequency: "yearly" },
-  { path: "/cookie-policy", priority: 0.2, changeFrequency: "yearly" },
+  ...[
+    "/services",
+    ...servicePages.map((s) => `/services/${s.slug}`),
+    OFFICE_PAGE,
+    "/about",
+    "/how-it-works",
+    "/contact",
+    "/blog",
+    "/careers",
+    "/privacy-policy",
+    "/terms",
+    "/disclaimer",
+    "/cookie-policy",
+  ].map((path) => ({ path, priority: 0.9, changeFrequency: "weekly" as const })),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -43,23 +44,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...posts.map((post) => ({
       url: `${SITE_URL}/${post.slug}`,
       lastModified: post.modifiedDate > post.publishedDate ? post.modifiedDate : post.publishedDate,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+      changeFrequency: "daily" as const,
+      priority: 0.8,
     })),
     ...categories.map((c) => ({
       url: `${SITE_URL}/category/${c.slug}`,
       changeFrequency: "weekly" as const,
-      priority: 0.5,
+      priority: 0.7,
     })),
     ...cases.filter((c) => !c.hidden).map((c) => ({
       url: `${SITE_URL}/work/${c.slug}`,
-      changeFrequency: "yearly" as const,
+      changeFrequency: "monthly" as const,
       priority: 0.6,
-    })),
-    ...articles.map((a) => ({
-      url: `${SITE_URL}/journal/${a.slug}`,
-      changeFrequency: "yearly" as const,
-      priority: 0.4,
     })),
   ];
 }

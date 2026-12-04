@@ -217,12 +217,18 @@ export async function getBlogCategories(): Promise<TaxonomyTerm[]> {
 }
 
 export async function getBlogTags(): Promise<TaxonomyTerm[]> {
-  const res = await fetch(`${WP_API_BASE}/tags?per_page=100&hide_empty=true`, {
-    next: { revalidate: 86400 },
-  });
-  if (!res.ok) throw new Error(`CMS tags request failed (${res.status})`);
-  const raw = await res.json();
-  return raw.map((t: any) => ({ id: t.id, name: stripHtml(t.name), slug: t.slug, count: t.count }));
+  // WordPress returns at most 100 terms per request; there are more tags than that.
+  const all: any[] = [];
+  for (let page = 1; page <= 5; page++) {
+    const res = await fetch(`${WP_API_BASE}/tags?per_page=100&hide_empty=true&page=${page}`, {
+      next: { revalidate: 86400 },
+    });
+    if (!res.ok) throw new Error(`CMS tags request failed (${res.status})`);
+    const raw = await res.json();
+    all.push(...raw);
+    if (page >= Number(res.headers.get('x-wp-totalpages') ?? 1)) break;
+  }
+  return all.map((t: any) => ({ id: t.id, name: stripHtml(t.name), slug: t.slug, count: t.count }));
 }
 
 export function categoriesFromPosts(posts: BlogPost[]): TaxonomyTerm[] {

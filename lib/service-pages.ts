@@ -192,7 +192,6 @@ export const servicePages: ServicePage[] = [
     reading: [
       { href: "/brand-management-for-small-businesses-india", label: "Brand management for small businesses" },
       { href: "/brand-audit-checklist-small-businesses-india", label: "Brand audit checklist" },
-      { href: "/journal/why-discipline-beats-novelty-in-brand-building", label: "Why discipline beats novelty in brand building" },
       { href: "/how-to-choose-brand-management-services-mumbai", label: "How to choose brand management services in Mumbai" },
     ],
     faqs: [

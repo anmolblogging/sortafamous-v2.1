@@ -47,6 +47,10 @@ const nextConfig: NextConfig = {
       },
       // Old contact URL from the previous site; Google still lists it.
       { source: "/get-in-touch", destination: "/contact", permanent: true },
+      { source: "/journal/best-pr-agencies-in-mumbai-india-driving-brand-reputation", destination: "/how-to-choose-a-pr-agency-in-mumbai", permanent: true },
+      { source: "/journal/key-qualities-that-define-the-best-social-media-agency", destination: "/social-media-marketing-agency-mumbai-how-to-choose", permanent: true },
+      { source: "/journal/why-discipline-beats-novelty-in-brand-building", destination: "/brand-management-for-small-businesses-india", permanent: true },
+      { source: "/journal/:path*", destination: "/blog", permanent: true },
     ];
   },
 };

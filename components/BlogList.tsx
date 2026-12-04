@@ -43,7 +43,7 @@ export function BlogList({
 
   return (
     <>
-      <div className="grid gap-x-6 gap-y-12 grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map((post) => (
           <article key={post.id} className="group flex flex-col gap-4">
             <Link href={`/${post.slug}`} className="block overflow-hidden rounded-2xl aspect-[16/9] bg-muted relative">
@@ -65,6 +65,7 @@ export function BlogList({
                   </span>
                 )}
                 <span>{post.formattedDate}</span>
+                {post.readTime && <span>· {post.readTime}</span>}
               </div>
               <Link href={`/${post.slug}`}>
                 <h2 className="serif text-2xl leading-tight line-clamp-2 group-hover:text-ink-soft transition-colors">

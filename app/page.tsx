@@ -19,7 +19,6 @@ import { Work } from "@/components/Work";
 // import { Testimonials } from "@/components/Testimonials"; // hidden for now
 // import { BrandQuote } from "@/components/BrandQuote"; // removed per brief (avatar scatter section)
 // import { Pricing } from "@/components/Pricing"; // hidden for now
-// import { Journal } from "@/components/Journal"; // hidden for now, minimal homepage
 import { CTA } from "@/components/CTA";
 import { FAQ } from "@/components/FAQ";
 import { Contact } from "@/components/Contact";
@@ -67,7 +66,6 @@ export default function Home() {
           {/* <Testimonials /> hidden for now */}
           {/* <BrandQuote /> removed per brief */}
           {/* <Pricing /> hidden for now */}
-          {/* <Journal /> hidden for now, minimal homepage */}
           <CTA />
           <FAQ />
           <Contact />
