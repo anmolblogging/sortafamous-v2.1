@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Clock } from "./Clock";
 import { MapEmbed } from "./MapEmbed";
 import { CookieSettingsLink } from "./CookieSettingsLink";
+import { OFFICE_PAGE, servicePages } from "@/lib/service-pages";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -14,7 +15,9 @@ const company = [
   { href: "/#work", label: "Selected work" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
+  { href: OFFICE_PAGE, label: "Andheri West office" },
 ];
+const serviceLinks = servicePages.map((s) => ({ href: `/services/${s.slug}`, label: s.name }));
 
 // lucide v1 dropped brand glyphs, so these are inline paths.
 const socials = [
@@ -56,12 +59,22 @@ export function Footer() {
 
         {/* middle, nav columns + closing CTA */}
         <div className="grid md:grid-cols-2 gap-12 py-14 md:py-16">
-          <div className="max-w-md">
-            <div className="grid grid-cols-2 gap-8">
+          <div className="max-w-xl">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
               <div>
                 <div className="eyebrow mb-5 text-cream/60">Navigation</div>
                 <ul className="space-y-3 text-cream/60">
                   {nav.map((l) => (
+                    <li key={l.label}>
+                      <a href={l.href} className="hover:text-cream transition">{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <div className="eyebrow mb-5 text-cream/60">Services</div>
+                <ul className="space-y-3 text-cream/60">
+                  {serviceLinks.map((l) => (
                     <li key={l.label}>
                       <a href={l.href} className="hover:text-cream transition">{l.label}</a>
                     </li>

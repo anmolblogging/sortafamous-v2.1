@@ -3,6 +3,7 @@ import { getBlogCategories, getPostIndex } from "@/lib/blogs";
 import { articles } from "@/lib/articles";
 import { cases } from "@/lib/cases";
 import { SITE_URL } from "@/lib/site";
+import { OFFICE_PAGE, servicePages } from "@/lib/service-pages";
 
 // New posts appear here as soon as WordPress calls /api/revalidate; the daily
 // refresh below is the fallback.
@@ -11,6 +12,8 @@ export const revalidate = 86400; // once a day; WordPress triggers instant updat
 const pages: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  ...servicePages.map((s) => ({ path: `/services/${s.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+  { path: OFFICE_PAGE, priority: 0.7, changeFrequency: "monthly" },
   { path: "/about", priority: 0.8, changeFrequency: "monthly" },
   { path: "/how-it-works", priority: 0.7, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "yearly" },

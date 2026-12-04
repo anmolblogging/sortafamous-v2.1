@@ -15,6 +15,7 @@ import { EASE } from "./motion";
 const services = [
   {
     t: "Public Relations (PR)",
+    slug: "public-relations",
     course: "Public relations",
     img: "/images/services/public-relations.webp",
     alt: "Public relations in Mumbai: classical statue in sunglasses reading a newspaper, wrapped in Public Relations ribbons",
@@ -25,6 +26,7 @@ const services = [
   },
   {
     t: "Social Media Marketing",
+    slug: "social-media-marketing",
     course: "Paid & organic",
     img: "/images/services/social-media-marketing.webp",
     alt: "Social media marketing: classical statue in sunglasses scrolling a smartphone, wrapped in Social Media Marketing ribbons",
@@ -35,6 +37,7 @@ const services = [
   },
   {
     t: "Brand Management",
+    slug: "brand-management",
     course: "Brand",
     img: "/images/services/brand-management.webp",
     alt: "Brand management: thoughtful classical statue in sunglasses holding a notebook, wrapped in Brand Management ribbons",
@@ -45,6 +48,7 @@ const services = [
   },
   {
     t: "Performance Marketing",
+    slug: "performance-marketing",
     course: "Performance",
     img: "/images/services/performance-marketing.webp",
     alt: "Performance marketing: classical statue in sunglasses working on a laptop, wrapped in Performance Marketing ribbons",
@@ -55,6 +59,7 @@ const services = [
   },
   {
     t: "Personal Branding",
+    slug: "personal-branding",
     course: "Personal brand",
     img: "/images/services/personal-branding.webp",
     alt: "Personal branding: classical statue in sunglasses holding a microphone for an interview, wrapped in Personal Branding ribbons",
@@ -282,7 +287,13 @@ export function Services() {
                                 ))}
                               </div>
 
-                              <div className="flex items-end justify-end gap-6 flex-wrap">
+                              <div className="flex items-center justify-end gap-6 flex-wrap">
+                                <a
+                                  href={`/services/${s.slug}`}
+                                  className="text-sm text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition"
+                                >
+                                  Explore {s.t.replace(" (PR)", "").toLowerCase()}
+                                </a>
                                 <Magnetic>
                                   <a
                                     href="/services"

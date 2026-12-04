@@ -10,6 +10,7 @@ type Offering = { name: string; desc: string };
 
 type Pillar = {
   n: string;
+  slug: string;
   Icon: LucideIcon;
   t: string;
   d: string;
@@ -22,6 +23,7 @@ type Pillar = {
 const pillars: Pillar[] = [
   {
     n: "01",
+    slug: "public-relations",
     Icon: Megaphone,
     t: "Public Relations (PR)",
     d: "Public relations that builds reputation, earns media attention, and strengthens your public image across digital and traditional platforms.",
@@ -38,6 +40,7 @@ const pillars: Pillar[] = [
   },
   {
     n: "02",
+    slug: "social-media-marketing",
     Icon: Share2,
     t: "Social Media Marketing",
     d: "A clear plan, stories that make sense, and constant optimisation, social that connects with customers and grows your business.",
@@ -54,6 +57,7 @@ const pillars: Pillar[] = [
   },
   {
     n: "03",
+    slug: "brand-management",
     Icon: Gem,
     t: "Brand Management",
     d: "Building, keeping and growing strong brands, rooted in clarity, consistency and long term business value.",
@@ -71,6 +75,7 @@ const pillars: Pillar[] = [
   },
   {
     n: "04",
+    slug: "performance-marketing",
     Icon: Target,
     t: "Performance Marketing",
     d: "Data-driven marketing campaigns focused on generating qualified leads, increasing sales, and maximizing returns on every advertising dollar.",
@@ -87,6 +92,7 @@ const pillars: Pillar[] = [
   },
   {
     n: "05",
+    slug: "personal-branding",
     Icon: UserRound,
     t: "Personal Branding",
     d: "Strategic personal branding focused on building credibility, growing influence, and creating meaningful opportunities across digital platforms.",
@@ -188,6 +194,13 @@ export function ServicePillars() {
                         </motion.li>
                       ))}
                     </ul>
+
+                    <a
+                      href={`/services/${p.slug}`}
+                      className="mt-8 inline-flex items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-sm transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-cream"
+                    >
+                      Explore {p.t.replace(" (PR)", "").toLowerCase()} <span aria-hidden>→</span>
+                    </a>
                   </div>
                 </div>
               </Reveal>

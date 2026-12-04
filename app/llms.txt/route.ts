@@ -1,6 +1,7 @@
 import { getPostIndex } from "@/lib/blogs";
 import { cases } from "@/lib/cases";
 import { BUSINESS, SITE_URL } from "@/lib/site";
+import { OFFICE_PAGE, servicePages } from "@/lib/service-pages";
 
 // llms.txt (https://llmstxt.org): a plain-markdown map of the site for AI crawlers.
 export const revalidate = 86400; // once a day; WordPress triggers instant updates via /api/revalidate
@@ -28,6 +29,11 @@ Sorta Famous works with founders, startups, celebrities and modern brands across
 - [How it works](${SITE_URL}/how-it-works): The engagement process, from discovery to monthly reporting
 - [Contact](${SITE_URL}/contact): Enquiry form, email, phone and office address
 - [Careers](${SITE_URL}/careers): Open roles
+- [Andheri West office](${SITE_URL}${OFFICE_PAGE}): Office address, hours, directions and services in Andheri West, Mumbai
+
+## Services
+
+${servicePages.map((s) => `- [${s.h1}](${SITE_URL}/services/${s.slug}): ${s.description}`).join("\n")}
 
 ## Selected work
 
