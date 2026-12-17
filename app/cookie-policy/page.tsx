@@ -8,7 +8,7 @@ import { LEGAL_EMAIL } from "@/lib/legal";
 
 // Text supplied by Sorta Famous (Cookie Policy_SF.docx). Placeholders are filled in;
 // the "Cookies used on this website" list comes from the 2 December 2026 cookie scan.
-const LAST_UPDATED = "5 December 2026";
+const LAST_UPDATED = "17 December 2026";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
@@ -197,6 +197,7 @@ const sections: LegalSection[] = [
           ["_ga_0QMZDRK92R", "Google (Google Analytics 4)", "Analytics", "Keeps the visit (session) state", "2 years"],
           ["_fbp", "Meta Platforms", "Marketing", "Identifies the browser to measure Facebook and Instagram ad campaigns", "90 days"],
           ["lastExternalReferrer, lastExternalReferrerTime (local storage)", "Meta Platforms", "Marketing", "Records which external website you came from, for ad measurement", "Until cleared or consent is withdrawn"],
+          ["_gcl_au", "Google (Google Ads)", "Marketing", "Measures which Google ads lead to enquiries", "90 days"],
           ["fr (on facebook.com)", "Meta Platforms", "Marketing", "Ad delivery and measurement, set by Meta on its own domain for people who use Facebook", "90 days"],
           ["Google Maps cookies, e.g. NID (on google.com)", "Google", "Functional", "Set by Google inside the embedded office map to run the map service", "Up to 6 months"],
         ],

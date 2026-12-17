@@ -70,3 +70,5 @@ export const ogDefaults = {
 };
 
 export const GA_MEASUREMENT_ID = "G-0QMZDRK92R";
+/** Google Tag Manager container (Google Ads), supplied by Sorta Famous. */
+export const GTM_ID = "GTM-PP3B844H";

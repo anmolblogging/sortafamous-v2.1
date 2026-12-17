@@ -4,7 +4,7 @@
 
 export const CONSENT_COOKIE = "sf_consent";
 /** Bump when the cookie categories or policy change, so everyone is asked again. */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2; // 2: Google Ads added (17 Dec 2026)
 const MAX_AGE_SECONDS = 180 * 24 * 60 * 60; // 6 months
 
 export const META_PIXEL_ID = "917020514406906";
@@ -66,6 +66,7 @@ export function applyConsent(consent: Consent, previous?: Consent | null) {
   else if (window.fbq) window.fbq("consent", "revoke");
   if (previous?.marketing && !consent.marketing) {
     deleteCookies(/^_fbp$/);
+    deleteCookies(/^_gcl_/); // Google Ads
     try {
       localStorage.removeItem("lastExternalReferrer");
       localStorage.removeItem("lastExternalReferrerTime");

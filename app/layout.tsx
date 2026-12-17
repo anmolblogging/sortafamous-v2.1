@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
-import { GA_MEASUREMENT_ID, SITE_URL, ogDefaults, organizationSchema } from "@/lib/site";
+import { CONSENT_VERSION } from "@/lib/consent";
+import { GA_MEASUREMENT_ID, GTM_ID, SITE_URL, ogDefaults, organizationSchema } from "@/lib/site";
 import { websiteSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import "./globals.css";
@@ -58,6 +59,9 @@ export default function RootLayout({
       className={`${geist.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <noscript>
+          <iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+        </noscript>
         {/* Hides the intro loader before first paint on repeat views in a session. */}
         <script
           dangerouslySetInnerHTML={{
@@ -76,12 +80,16 @@ export default function RootLayout({
             function gtag(){dataLayer.push(arguments);}
             var c = null;
             try { var m = document.cookie.match(/(?:^|; )sf_consent=([^;]*)/); if (m) c = JSON.parse(decodeURIComponent(m[1])); } catch (e) {}
-            if (c && c.v !== 1) c = null;
+            if (c && c.v !== ${CONSENT_VERSION}) c = null;
             var a = c && c.analytics ? 'granted' : 'denied', k = c && c.marketing ? 'granted' : 'denied';
             gtag('consent', 'default', { analytics_storage: a, ad_storage: k, ad_user_data: k, ad_personalization: k, functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500 });
             gtag('set', 'ads_data_redaction', true);
             gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}');`}
+            gtag('config', '${GA_MEASUREMENT_ID}');
+            // Google Tag Manager (Google Ads) loads after the consent defaults
+            // above, so its tags follow the visitor's cookie choice.
+            dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            (function(d){ var s = d.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=${GTM_ID}'; d.head.appendChild(s); })(document);`}
         </Script>
         {/* The Meta Pixel loads only after marketing consent (lib/consent.ts). */}
         {children}

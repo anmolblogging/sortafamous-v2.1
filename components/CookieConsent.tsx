@@ -12,7 +12,7 @@ const CATEGORIES: { key: keyof ConsentChoices; title: string; text: string }[] =
   {
     key: "marketing",
     title: "Marketing",
-    text: "The Meta Pixel measures the results of our Facebook and Instagram campaigns. Cookie: _fbp.",
+    text: "The Meta Pixel and Google Ads measure the results of our ad campaigns on Facebook, Instagram and Google. Cookies: _fbp, _gcl_au.",
   },
   {
     key: "functional",
