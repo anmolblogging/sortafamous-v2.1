@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
   // The WordPress CMS is on shared hosting that returns 508 when a build hits
   // it with many parallel requests, so pages are generated a few at a time.
   experimental: {
+    // Styles ship inside the page instead of as two extra files, so each
+    // visit makes fewer requests (the free Vercel plan counts every file).
+    inlineCss: true,
     staticGenerationMaxConcurrency: 2,
     staticGenerationMinPagesPerWorker: 100,
     staticGenerationRetryCount: 2,

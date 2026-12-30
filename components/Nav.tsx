@@ -10,9 +10,9 @@ function Logo() {
   return (
     <a href="/" aria-label="Sorta Famous, home" className="inline-flex items-center">
       <img
+        // One logo file for both the nav and the intro loader, so a visit
+        // downloads it once instead of fetching two sizes.
         src="/logo-480.webp"
-        srcSet="/logo-240.webp 240w, /logo-480.webp 480w"
-        sizes="(min-width: 768px) 92px, 72px"
         width={480}
         height={188}
         alt="Sorta Famous logo"
