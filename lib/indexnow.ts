@@ -15,16 +15,21 @@ const RECENT_MS = 6 * 60 * 60 * 1000;
  * triggered the call.
  */
 export async function pingRecentPosts(): Promise<{ submitted: string[]; status?: number }> {
-  const res = await fetch(
-    `${WP_API_BASE}/posts?per_page=20&orderby=modified&order=desc&_fields=slug,modified_gmt`,
-    { cache: "no-store" },
-  );
-  if (!res.ok) return { submitted: [] };
-  const posts: { slug: string; modified_gmt: string }[] = await res.json();
-  const recent = posts.filter((p) => Date.now() - Date.parse(`${p.modified_gmt}Z`) < RECENT_MS);
+  // Edited posts by edit time, and new ones by publish time: a scheduled post
+  // goes live days after its last edit, so the edit time alone would miss it.
+  const read = async (field: "modified" | "date") => {
+    const res = await fetch(
+      `${WP_API_BASE}/posts?per_page=20&orderby=${field}&order=desc&_fields=slug,date_gmt,modified_gmt`,
+      { cache: "no-store" },
+    );
+    return res.ok ? ((await res.json()) as { slug: string; date_gmt: string; modified_gmt: string }[]) : [];
+  };
+  const posts = [...(await read("modified")), ...(await read("date"))];
+  const isRecent = (gmt: string) => Date.now() - Date.parse(`${gmt}Z`) < RECENT_MS;
+  const recent = [...new Set(posts.filter((p) => isRecent(p.modified_gmt) || isRecent(p.date_gmt)).map((p) => p.slug))];
   if (!recent.length) return { submitted: [] };
 
-  const urlList = [...recent.map((p) => `${SITE_URL}/${p.slug}`), `${SITE_URL}/blog`];
+  const urlList = [...recent.map((slug) => `${SITE_URL}/${slug}`), `${SITE_URL}/blog`];
   const ping = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
