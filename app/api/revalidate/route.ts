@@ -27,6 +27,9 @@ function handle(req: NextRequest) {
   }
 
   revalidatePath("/", "layout");
+  // These two are files, not pages, so the line above does not reach them.
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/llms.txt");
   // Tell Bing (IndexNow) about the article that just changed, after replying
   // so WordPress isn't kept waiting.
   after(() => pingRecentPosts().catch(() => {}));
